@@ -70,6 +70,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Real photos for built-in food buttons. Credits: lib/utils/photo_credits.dart
+  assets:
+    - assets/food/
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

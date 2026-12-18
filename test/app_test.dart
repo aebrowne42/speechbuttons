@@ -54,6 +54,11 @@ void main() {
     await tester.tap(find.text('Food'));
     await settle(tester);
     expect(find.text('Pizza'), findsOneWidget);
+    // Foods show a real photo; words like "Hungry" keep their icon.
+    expect(find.image(const AssetImage('assets/food/pizza.jpg')),
+        findsOneWidget);
+    expect(find.byIcon(Icons.local_pizza), findsNothing);
+    expect(find.byIcon(Icons.restaurant), findsOneWidget);
 
     await tester.tap(find.text('Pizza'));
     await settle(tester);

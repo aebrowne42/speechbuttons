@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:speechapp/models/app_settings.dart';
 import 'package:speechapp/models/button_model.dart';
 import 'package:speechapp/screens/button_creator_screen.dart';
 import 'package:speechapp/screens/page_editor_screen.dart';
 import 'package:speechapp/utils/icon_library.dart';
+import 'package:speechapp/utils/photo_credits.dart';
 
 void main() {
   test('button round-trips through its database row', () {
@@ -59,6 +62,24 @@ void main() {
         IconLibrary.getIconCountByCategory(IconCategory.emotions));
     expect(IconLibrary.search('pizza', category: IconCategory.emotions),
         isEmpty);
+  });
+
+  test('every built-in photo is bundled and credited', () {
+    final withPhotos = IconLibrary.icons.where((e) => e.photo != null);
+    expect(withPhotos, isNotEmpty);
+    for (final entry in withPhotos) {
+      final photo = entry.photo!;
+      expect(photo, startsWith('assets/food/'), reason: entry.name);
+      expect(File(photo).existsSync(), isTrue, reason: '$photo is missing');
+      expect(PhotoCredits.forAsset(photo), isNotNull,
+          reason: '$photo has no credit');
+    }
+    // Every credit belongs to a photo that is actually used.
+    final used = withPhotos.map((e) => e.photo).toSet();
+    for (final c in PhotoCredits.all) {
+      expect(used, contains(c.asset));
+    }
+    expect(PhotoCredits.licenseText, contains('Wikimedia Commons'));
   });
 
   test('button text validation', () {

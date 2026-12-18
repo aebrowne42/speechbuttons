@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../utils/icon_library.dart';
+import 'button_image.dart';
 
 /// Opens the built-in icon picker. Returns the chosen icon, or null.
 Future<IconEntry?> showIconPickerDialog(BuildContext context) {
@@ -121,7 +122,10 @@ class _IconPickerWidgetState extends State<IconPickerWidget>
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(entry.icon, size: 40, color: colors.primary),
+                              SizedBox.square(
+                                dimension: 56,
+                                child: BuiltInImage(entry: entry, iconSize: 40),
+                              ),
                               const SizedBox(height: 4),
                               Text(
                                 entry.name,

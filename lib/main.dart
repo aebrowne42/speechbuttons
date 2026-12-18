@@ -10,9 +10,11 @@ import 'services/backup_service.dart';
 import 'services/database_service.dart';
 import 'services/image_service.dart';
 import 'services/tts_service.dart';
+import 'utils/photo_credits.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  PhotoCredits.register();
   final db = DatabaseService.instance;
   final images = ImageService.instance;
   final tts = TtsService();

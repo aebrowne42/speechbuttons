@@ -22,13 +22,7 @@ class ButtonImage extends StatelessWidget {
       final entry = IconLibrary.getIconByName(
           path.substring(ButtonModel.iconPrefix.length));
       if (entry != null) {
-        return LayoutBuilder(
-          builder: (context, c) => Icon(
-            entry.icon,
-            size: iconSize ?? (c.biggest.shortestSide * 0.75).clamp(16, 160),
-            color: colors.primary,
-          ),
-        );
+        return BuiltInImage(entry: entry, iconSize: iconSize);
       }
     }
     final file = context.read<ImageService>().resolve(path);
@@ -55,4 +49,37 @@ class ButtonImage extends StatelessWidget {
           color: colors.outline,
         ),
       );
+}
+
+/// A built-in picture: its bundled photo if it has one, otherwise its icon.
+class BuiltInImage extends StatelessWidget {
+  const BuiltInImage({super.key, required this.entry, this.iconSize});
+
+  final IconEntry entry;
+
+  /// Size for the icon; a photo fills the available space.
+  final double? iconSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = LayoutBuilder(
+      builder: (context, c) => Icon(
+        entry.icon,
+        size: iconSize ?? (c.biggest.shortestSide * 0.75).clamp(16, 160),
+        color: Theme.of(context).colorScheme.primary,
+      ),
+    );
+    final photo = entry.photo;
+    if (photo == null) return icon;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.asset(
+        photo,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (_, _, _) => icon,
+      ),
+    );
+  }
 }

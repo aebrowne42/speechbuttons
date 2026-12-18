@@ -19,6 +19,7 @@ class IconEntry {
     required this.icon,
     required this.category,
     required this.description,
+    this.photo,
   });
 
   /// Stable identifier, stored in the database as `icon:<name>`.
@@ -27,6 +28,11 @@ class IconEntry {
   final IconData icon;
   final IconCategory category;
   final String description;
+
+  /// Optional bundled photo (an asset path) shown instead of [icon], so
+  /// concrete things like foods look like the real thing. Every photo needs
+  /// an entry in `PhotoCredits`.
+  final String? photo;
 
   @override
   bool operator ==(Object other) =>
@@ -65,19 +71,19 @@ abstract final class IconLibrary {
     IconEntry(name: "Thirsty", icon: Icons.local_drink, category: IconCategory.food, description: "Need drink"),
     IconEntry(name: "Eat", icon: Icons.restaurant_menu, category: IconCategory.food, description: "Eating action"),
     IconEntry(name: "Drink", icon: Icons.local_cafe, category: IconCategory.food, description: "Drinking action"),
-    IconEntry(name: "Water", icon: Icons.water_drop, category: IconCategory.food, description: "Water"),
-    IconEntry(name: "Milk", icon: Icons.local_drink, category: IconCategory.food, description: "Milk"),
-    IconEntry(name: "Juice", icon: Icons.emoji_food_beverage, category: IconCategory.food, description: "Juice"),
-    IconEntry(name: "Apple", icon: Icons.apple, category: IconCategory.food, description: "Apple fruit"),
-    IconEntry(name: "Banana", icon: Icons.nature, category: IconCategory.food, description: "Banana fruit"),
-    IconEntry(name: "Bread", icon: Icons.bakery_dining, category: IconCategory.food, description: "Bread"),
-    IconEntry(name: "Snack", icon: Icons.fastfood, category: IconCategory.food, description: "Snack food"),
-    IconEntry(name: "Cookie", icon: Icons.cookie, category: IconCategory.food, description: "Cookie"),
-    IconEntry(name: "Ice Cream", icon: Icons.icecream, category: IconCategory.food, description: "Ice cream"),
-    IconEntry(name: "Pizza", icon: Icons.local_pizza, category: IconCategory.food, description: "Pizza"),
-    IconEntry(name: "Breakfast", icon: Icons.free_breakfast, category: IconCategory.food, description: "Breakfast meal"),
-    IconEntry(name: "Lunch", icon: Icons.lunch_dining, category: IconCategory.food, description: "Lunch meal"),
-    IconEntry(name: "Dinner", icon: Icons.dinner_dining, category: IconCategory.food, description: "Dinner meal"),
+    IconEntry(name: "Water", icon: Icons.water_drop, category: IconCategory.food, description: "Water", photo: "assets/food/water.jpg"),
+    IconEntry(name: "Milk", icon: Icons.local_drink, category: IconCategory.food, description: "Milk", photo: "assets/food/milk.jpg"),
+    IconEntry(name: "Juice", icon: Icons.emoji_food_beverage, category: IconCategory.food, description: "Juice", photo: "assets/food/juice.jpg"),
+    IconEntry(name: "Apple", icon: Icons.apple, category: IconCategory.food, description: "Apple fruit", photo: "assets/food/apple.jpg"),
+    IconEntry(name: "Banana", icon: Icons.nature, category: IconCategory.food, description: "Banana fruit", photo: "assets/food/banana.jpg"),
+    IconEntry(name: "Bread", icon: Icons.bakery_dining, category: IconCategory.food, description: "Bread", photo: "assets/food/bread.jpg"),
+    IconEntry(name: "Snack", icon: Icons.fastfood, category: IconCategory.food, description: "Snack food", photo: "assets/food/snack.jpg"),
+    IconEntry(name: "Cookie", icon: Icons.cookie, category: IconCategory.food, description: "Cookie", photo: "assets/food/cookie.jpg"),
+    IconEntry(name: "Ice Cream", icon: Icons.icecream, category: IconCategory.food, description: "Ice cream", photo: "assets/food/ice_cream.jpg"),
+    IconEntry(name: "Pizza", icon: Icons.local_pizza, category: IconCategory.food, description: "Pizza", photo: "assets/food/pizza.jpg"),
+    IconEntry(name: "Breakfast", icon: Icons.free_breakfast, category: IconCategory.food, description: "Breakfast meal", photo: "assets/food/breakfast.jpg"),
+    IconEntry(name: "Lunch", icon: Icons.lunch_dining, category: IconCategory.food, description: "Lunch meal", photo: "assets/food/lunch.jpg"),
+    IconEntry(name: "Dinner", icon: Icons.dinner_dining, category: IconCategory.food, description: "Dinner meal", photo: "assets/food/dinner.jpg"),
     IconEntry(name: "Hot", icon: Icons.local_fire_department, category: IconCategory.food, description: "Hot food/drink"),
     IconEntry(name: "Cold", icon: Icons.ac_unit, category: IconCategory.food, description: "Cold food/drink"),
     IconEntry(name: "More Food", icon: Icons.add_box, category: IconCategory.food, description: "Additional food"),

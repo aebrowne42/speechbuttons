@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Secrets, signing keys and environment files: never commit these.
+# ---------------------------------------------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+key.properties
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.pepk
+local.properties
+**/local.properties
+
+# ---------------------------------------------------------------------------
+# Claude / AI assistant local files (CLAUDE.md itself is shared on purpose)
+# ---------------------------------------------------------------------------
+.claude/
+**/.claude/
+CLAUDE.local.md
+**/CLAUDE.local.md
+.mcp.json
+
+# ---------------------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.history
+.atom/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Flutter / Dart / Pub
+# ---------------------------------------------------------------------------
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+.widget_preview/
+migrate_working_dir/
+.build/
+.buildlog/
+.swiftpm/
+.svn/
+
+# Symbolication / obfuscation outputs
+app.*.symbols
+app.*.map.json
+
+# Android Studio build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Build outputs (attach APKs/AABs to GitHub Releases instead)
+*.apk
+*.aab
+
+# Misc
+*.class
+*.log
+*.pyc
